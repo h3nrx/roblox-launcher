@@ -1,0 +1,64 @@
+[package]
+name = "roblox-launcher"
+version = "1.0.0"
+description = "Multi-account, multi-instance Roblox launcher"
+edition = "2021"
+rust-version = "1.82"
+
+[lib]
+name = "roblox_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["vendored-openssl"]
+# SQLCipher with OpenSSL built from source (needs a Windows-native Perl, e.g. Strawberry Perl).
+vendored-openssl = ["rusqlite/bundled-sqlcipher-vendored-openssl"]
+# SQLCipher linked against an existing OpenSSL (set OPENSSL_DIR).
+system-openssl = ["rusqlite/bundled-sqlcipher"]
+
+[dependencies]
+tauri = { version = "2.12", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time", "macros"] }
+tokio-util = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+rusqlite = { version = "0.37" }
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+base64 = "0.22"
+hex = "0.4"
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2"
+urlencoding = "2"
+rand = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+winreg = "0.55"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Cryptography",
+  "Win32_System_Threading",
+  "Win32_System_JobObjects",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Memory",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Shell",
+]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
