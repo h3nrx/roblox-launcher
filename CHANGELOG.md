@@ -17,8 +17,6 @@ Run several Roblox accounts side by side from one small app. A single `.exe`, no
 **Install**
 Download `Roblox-Launcher.exe` below, put it in its own folder and start it. It isn't signed, so SmartScreen may ask once: **More info → Run anyway**. Needs Windows 10 or 11 (64-bit) and Roblox installed.
 
-Used Multiplex before? This is the same app under its new name. Accounts saved in Multiplex aren't carried over: sign them in once more.
-
 <details><summary>Deutsch</summary>
 
 Mehrere Roblox-Accounts nebeneinander, aus einer kleinen App. Eine einzige `.exe`, kein Installer, kein eigenes Konto.
@@ -33,7 +31,5 @@ Mehrere Roblox-Accounts nebeneinander, aus einer kleinen App. Eine einzige `.exe
 
 **Installieren**
 Lade unten `Roblox-Launcher.exe` herunter, leg sie in einen eigenen Ordner und starte sie. Sie ist nicht signiert, SmartScreen fragt deshalb einmal: **Weitere Informationen → Trotzdem ausführen**. Braucht Windows 10 oder 11 (64-bit) und ein installiertes Roblox.
-
-Du hast vorher Multiplex benutzt? Das ist dieselbe App unter neuem Namen. In Multiplex gespeicherte Accounts werden nicht übernommen: melde sie einmal neu an.
 
 </details>
