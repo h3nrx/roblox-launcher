@@ -2,6 +2,16 @@
 
 Every version of Roblox Launcher, newest first.
 
+## 1.0.1 - New icon · 5 Dec 2026
+
+A new app icon in the h3 look: four clients side by side, the first one playing, in silver on black. The mark in the title bar matches it.
+
+<details><summary>Deutsch</summary>
+
+Ein neues App-Icon im h3-Look: vier Clients nebeneinander, der erste läuft, in Silber auf Schwarz. Das Zeichen in der Titelleiste passt dazu.
+
+</details>
+
 ## 1.0.0 - First release · 5 Dec 2026
 
 Run several Roblox accounts side by side from one small app. A single `.exe`, no installer, no account of its own.

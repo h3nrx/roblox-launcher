@@ -58,10 +58,11 @@ export function AnimatedNumber({ value, format = (n) => String(Math.round(n)) }:
 export function Logo({ size = 18 }: { size?: number }) {
   return (
     <svg className="mark" width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden>
-      <rect x="1" y="1" width="8" height="8" rx="2.4" fill="currentColor" />
-      <rect x="11" y="1" width="8" height="8" rx="2.4" fill="currentColor" opacity="0.32" />
-      <rect x="1" y="11" width="8" height="8" rx="2.4" fill="currentColor" opacity="0.32" />
-      <rect x="11" y="11" width="8" height="8" rx="2.4" fill="currentColor" opacity="0.6" />
+      {/* same mark as the app icon: one running client, three more beside it */}
+      <path fillRule="evenodd" fill="currentColor" d="M3.4 1h3.2A2.4 2.4 0 0 1 9 3.4v3.2A2.4 2.4 0 0 1 6.6 9H3.4A2.4 2.4 0 0 1 1 6.6V3.4A2.4 2.4 0 0 1 3.4 1ZM4.1 3.1v3.8L7.1 5Z" />
+      <rect x="11.7" y="1.7" width="6.6" height="6.6" rx="1.8" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="1.7" y="11.7" width="6.6" height="6.6" rx="1.8" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="11.7" y="11.7" width="6.6" height="6.6" rx="1.8" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }
