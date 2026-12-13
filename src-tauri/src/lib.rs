@@ -62,6 +62,8 @@ pub fn run() {
             commands::system::get_settings,
             commands::system::save_settings,
             commands::system::detect_clients,
+            commands::system::latest_roblox_version,
+            commands::system::install_roblox,
             commands::system::multi_instance_status,
         ])
         .build(tauri::generate_context!())

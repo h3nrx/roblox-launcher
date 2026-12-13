@@ -7,6 +7,8 @@ import { emit } from "@tauri-apps/api/event";
 import type { Account, AppSettings, Group, PerformanceProfile, SessionInfo, SessionState, VaultStatus } from "./types";
 
 const now = Date.now();
+let officialVersion = "version-0000000000000001";
+const latestOfficial = { version: "0.750.0.7502041", clientVersionUpload: "version-0000000000000002" };
 const min = 60_000;
 
 let vault: VaultStatus = { exists: true, unlocked: false, passwordProtected: true };
@@ -211,11 +213,16 @@ const handlers: Record<string, (a: Args) => unknown> = {
   detect_clients: () => ({
     installs: [
       { kind: "bloxstrap", exe: "C:\\Users\\you\\AppData\\Local\\Bloxstrap\\Versions\\version-7a2c\\RobloxPlayerBeta.exe", versionDir: "", version: "version-7a2c", modifiedMs: now },
-      { kind: "official", exe: "C:\\Users\\you\\AppData\\Local\\Roblox\\Versions\\version-7a2c\\RobloxPlayerBeta.exe", versionDir: "", version: "version-7a2c", modifiedMs: now - min },
+      { kind: "official", exe: `C:\\Users\\you\\AppData\\Local\\Roblox\\Versions\\${officialVersion}\\RobloxPlayerBeta.exe`, versionDir: "", version: officialVersion, modifiedMs: now - min },
     ],
     protocolHandler: { command: "Bloxstrap.exe -player %1", exe: null, kind: "bloxstrap" },
     directChoice: { kind: "bloxstrap", exe: "", versionDir: "", version: "version-7a2c", modifiedMs: now },
   }),
+  latest_roblox_version: () => latestOfficial,
+  install_roblox: () => {
+    officialVersion = latestOfficial.clientVersionUpload;
+    return handlers.detect_clients({});
+  },
   multi_instance_status: () => ({
     enabled: settings.multiInstance,
     active: true,

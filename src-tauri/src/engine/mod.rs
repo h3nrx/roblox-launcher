@@ -16,7 +16,8 @@ use tauri::{AppHandle, Emitter};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
-use crate::launcher::fflags::FlagOverlay;
+use crate::error::{AppError, AppResult};
+use crate::launcher::{fflags::FlagOverlay, setup};
 use crate::paths::AppPaths;
 use crate::platform::singleton::{MutexState, MutexStatus, SingletonHolder};
 use crate::roblox::api::RobloxApi;
@@ -140,6 +141,16 @@ impl Engine {
             api,
             paths,
         })
+    }
+
+    pub async fn install_roblox(&self) -> AppResult<()> {
+        let _gate = self.spawn_gate.try_lock().map_err(|_| {
+            AppError::Invalid("A Roblox launch or installation is already in progress.".into())
+        })?;
+        if self.sessions().iter().any(|session| !session.state.is_terminal()) {
+            return Err(AppError::Invalid("Close Roblox clients and cancel queued launches before opening Setup.".into()));
+        }
+        setup::install().await
     }
 
     pub fn start(self: &Arc<Self>) {

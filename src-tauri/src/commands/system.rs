@@ -3,6 +3,7 @@ use tauri::State;
 use crate::engine::MultiInstanceStatus;
 use crate::error::AppResult;
 use crate::launcher::install::{self, InstallReport};
+use crate::launcher::setup::{self, RobloxVersion};
 use crate::settings::AppSettings;
 use crate::state::AppState;
 
@@ -24,6 +25,17 @@ pub async fn save_settings(state: State<'_, AppState>, settings: AppSettings) ->
 #[tauri::command]
 pub async fn detect_clients(state: State<'_, AppState>) -> AppResult<InstallReport> {
     Ok(install::report(&state.settings.get(), &state.paths.local_appdata))
+}
+
+#[tauri::command]
+pub async fn latest_roblox_version() -> AppResult<RobloxVersion> {
+    setup::latest_version().await
+}
+
+#[tauri::command]
+pub async fn install_roblox(state: State<'_, AppState>) -> AppResult<InstallReport> {
+    state.engine.install_roblox().await?;
+    detect_clients(state).await
 }
 
 #[tauri::command]

@@ -13,6 +13,7 @@ import type {
   Notice,
   ParsedTarget,
   PerformanceProfile,
+  RobloxVersion,
   SessionAction,
   SessionInfo,
   VaultStatus,
@@ -80,6 +81,8 @@ export const api = {
   getSettings: () => call<AppSettings>("get_settings"),
   saveSettings: (settings: AppSettings) => call<AppSettings>("save_settings", { settings }),
   detectClients: () => call<InstallReport>("detect_clients"),
+  latestRobloxVersion: () => call<RobloxVersion>("latest_roblox_version"),
+  installRoblox: () => call<InstallReport>("install_roblox"),
   multiInstanceStatus: () => call<MultiInstanceStatus>("multi_instance_status"),
 };
 

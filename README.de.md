@@ -86,7 +86,7 @@ Alts in Roblox laufen zu lassen heißt meistens: Browser-Sitzungen, ein Mutex-To
 
 ## Installation
 
-**Du brauchst:** Windows 10 oder 11 (64-Bit) und ein installiertes Roblox (offiziell oder über einen Bootstrapper).
+**Du brauchst:** Windows 10 oder 11 (64-Bit). Den offiziellen Roblox Player kannst du unter **Settings → Roblox client** installieren und aktualisieren. Eine vorhandene Installation über einen Bootstrapper kannst du ebenfalls nutzen.
 
 1. Lade **`Roblox-Launcher.exe`** aus dem [neuesten Release](https://github.com/h3nrx/roblox-launcher/releases/latest) herunter.
 2. Leg sie in einen eigenen Ordner und starte sie.

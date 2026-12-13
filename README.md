@@ -86,7 +86,7 @@ Running alts in Roblox usually means juggling browser sessions, a mutex tool, a 
 
 ## Install
 
-**You need:** Windows 10 or 11 (64-bit) and Roblox installed (official or a bootstrapper).
+**You need:** Windows 10 or 11 (64-bit). Install or update the official Roblox Player under **Settings → Roblox client**. You can also use an existing installation managed by a bootstrapper.
 
 1. Download **`Roblox-Launcher.exe`** from the [latest release](https://github.com/h3nrx/roblox-launcher/releases/latest).
 2. Put it in a folder of its own and start it.

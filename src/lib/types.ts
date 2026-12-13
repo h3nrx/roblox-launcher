@@ -182,6 +182,11 @@ export interface InstallReport {
   directChoice: ClientInstall | null;
 }
 
+export interface RobloxVersion {
+  version: string;
+  clientVersionUpload: string;
+}
+
 export interface MutexStatus {
   name: string;
   state: "owned" | "heldByOther" | "unavailable";

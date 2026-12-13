@@ -2,6 +2,20 @@
 
 Every version of Roblox Launcher, newest first.
 
+## 1.0.2 - Install and update Roblox · 13 Dec 2026
+
+Open **Settings → Roblox client** to install or update the official Roblox Player for Windows. The launcher downloads Roblox Setup directly from Roblox, verifies its Windows signature, and detects the installation once Setup closes.
+
+Use **Check for updates** to compare your installed Player with the latest version available from Roblox. Close any running Roblox clients before starting Setup.
+
+<details><summary>Deutsch</summary>
+
+Unter **Settings → Roblox client** kannst du den offiziellen Roblox Player für Windows installieren und aktualisieren. Der Launcher lädt das Setup direkt von Roblox, prüft die Windows-Signatur und erkennt die Installation nach dem Schließen des Setups erneut.
+
+Mit **Check for updates** vergleichst du deine installierte Version mit der aktuell verfügbaren Version von Roblox. Schließe laufende Roblox-Clients, bevor du das Setup startest.
+
+</details>
+
 ## 1.0.1 - New icon · 5 Dec 2026
 
 A new app icon in the h3 look: four clients side by side, the first one playing, in silver on black. The mark in the title bar matches it.

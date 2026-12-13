@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Cpu, Gauge, Lock, Monitor as MonitorIcon, Palette, Plus, RefreshCw, RotateCw, SlidersHorizontal, Trash2 } from "lucide-react";
+import { Cpu, Download, Gauge, Lock, Monitor as MonitorIcon, Palette, Plus, RefreshCw, RotateCw, SlidersHorizontal, Trash2 } from "lucide-react";
 import { api, errorMessage } from "../lib/api";
 import { useStore } from "../lib/store";
 import { applyTheme, loadTheme, THEMES, type ThemeId } from "../lib/theme";
-import type { AppSettings, InstallReport, MultiInstanceStatus, PerformanceProfile, Priority, Renderer, VaultStatus } from "../lib/types";
-import { Button, Field, Modal, NumberInput, PageHead, Segmented, Status, Switch } from "../components/ui";
+import type { AppSettings, InstallReport, MultiInstanceStatus, PerformanceProfile, Priority, Renderer, RobloxVersion, VaultStatus } from "../lib/types";
+import { Button, Field, Modal, NumberInput, PageHead, Segmented, Spinner, Status, Switch } from "../components/ui";
 
 type Setter = <K extends keyof AppSettings>(k: K, v: AppSettings[K]) => void;
 
@@ -195,10 +195,13 @@ const KIND: Record<string, string> = {
 };
 
 function ClientSection({ draft, set }: { draft: AppSettings; set: Setter }) {
-  const { run } = useStore();
+  const { run, toast } = useStore();
   const [report, setReport] = useState<InstallReport | null>(null);
   const [mi, setMi] = useState<MultiInstanceStatus | null>(null);
   const [checking, setChecking] = useState(false);
+  const [latest, setLatest] = useState<RobloxVersion | null>(null);
+  const [setupWork, setSetupWork] = useState<"check" | "install" | null>(null);
+  const [confirmSetup, setConfirmSetup] = useState(false);
 
   const refresh = async () => {
     setChecking(true);
@@ -216,6 +219,39 @@ function ClientSection({ draft, set }: { draft: AppSettings; set: Setter }) {
 
   const direct = draft.launchMode === "direct";
   const found = direct ? report?.directChoice : report?.protocolHandler;
+  const official = report?.installs.find((client) => client.kind === "official");
+  const current = !!latest && official?.version === latest.clientVersionUpload;
+  const installLabel = official ? "Update Roblox" : "Install Roblox";
+  const bootstrapperRegistered = report?.protocolHandler && report.protocolHandler.kind !== "official";
+
+  async function checkUpdates() {
+    setSetupWork("check");
+    setLatest(null);
+    await run(async () => {
+      const [installs, version] = await Promise.all([api.detectClients(), api.latestRobloxVersion()]);
+      setReport(installs);
+      setLatest(version);
+    });
+    setSetupWork(null);
+  }
+
+  async function runSetup() {
+    setConfirmSetup(false);
+    setSetupWork("install");
+    await run(async () => {
+      const updated = await api.installRoblox();
+      setReport(updated);
+      const installed = updated.installs.find((client) => client.kind === "official");
+      if (!installed) {
+        toast("warning", "Setup closed, but the official Roblox Player was not detected. Use Detect after setup finishes.");
+      } else if (latest && installed.version !== latest.clientVersionUpload) {
+        toast("warning", "Setup closed, but the checked version was not detected. Check for updates again.");
+      } else {
+        toast("info", "Roblox Setup finished. The official Player was detected.");
+      }
+    });
+    setSetupWork(null);
+  }
 
   return (
     <Section
@@ -223,11 +259,49 @@ function ClientSection({ draft, set }: { draft: AppSettings; set: Setter }) {
       title="Roblox client"
       sub="Works with the official player and with Bloxstrap or Fishstrap."
       action={
-        <Button variant="ghost" size="sm" icon={<RefreshCw size={13} className={checking ? "spin" : ""} />} onClick={refresh} disabled={checking}>
+        <Button variant="ghost" size="sm" icon={<RefreshCw size={13} className={checking ? "spin" : ""} />} onClick={refresh} disabled={checking || !!setupWork}>
           Detect
         </Button>
       }
     >
+      <Row
+        label="Official Roblox Player"
+        desc={
+          <span aria-live="polite">
+            {setupWork === "install"
+              ? "Downloading and verifying Roblox Setup. Follow the Roblox installer when it opens."
+              : setupWork === "check"
+                ? "Checking the latest version with Roblox…"
+                : report
+                  ? <>{official ? `Installed ${official.version}` : "Not installed"}{latest && ` · Latest ${latest.version}`}</>
+                  : "Detecting installations…"}
+          </span>
+        }
+      >
+        {current && <Status tone="ok">Up to date</Status>}
+        <Button size="sm" variant="ghost" disabled={checking || !!setupWork} onClick={checkUpdates}
+          icon={setupWork === "check" ? <Spinner /> : <RefreshCw size={13} />}>
+          Check for updates
+        </Button>
+        {!current && (
+          <Button size="sm" variant="primary" disabled={!report || checking || !!setupWork} onClick={() => setConfirmSetup(true)}
+            icon={setupWork === "install" ? <Spinner /> : <Download size={14} />}>
+            {installLabel}
+          </Button>
+        )}
+      </Row>
+      {confirmSetup && (
+        <Modal title={installLabel} onClose={() => setConfirmSetup(false)}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setConfirmSetup(false)}>Cancel</Button>
+              <Button variant="primary" icon={<Download size={14} />} onClick={runSetup}>Download and open Setup</Button>
+            </>
+          }>
+          <p>Downloads the official Windows installer from Roblox. Close any running Roblox clients before continuing.</p>
+          {bootstrapperRegistered && <p>Roblox Setup may change the Windows handler currently registered by your bootstrapper.</p>}
+        </Modal>
+      )}
       <Row
         label="Launch method"
         desc={
