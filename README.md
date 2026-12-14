@@ -12,6 +12,4 @@ Run several Roblox clients side by side on Windows. The monitor shows CPU, memor
 
 Run `Roblox-Launcher.exe` on 64-bit Windows 10 or 11 and add an account. Set up Roblox Player under **Settings → Roblox client** or select an existing installation. Close any Roblox windows you opened outside the launcher before starting multiple clients.
 
-Some games restrict multi-account play. Check the rules of the games you use it with.
-
 [Guide](docs/guide.md) · [Setup and privacy](docs/guide.md#install) · [Architecture](ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
